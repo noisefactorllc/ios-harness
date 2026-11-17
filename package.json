@@ -31,7 +31,7 @@
         "xcuitest": "latest"
     },
     "overrides": {
-        "basic-ftp": "6.2.3",
+        "basic-ftp": "6.2.4",
         "shell-quote": "1.11.0",
         "extract-zip": "npm:@electron-internal/extract-zip@1.0.8",
         "body-parser": "2.4.0",
