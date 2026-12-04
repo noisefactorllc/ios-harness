@@ -35,7 +35,7 @@
         "shell-quote": "1.11.0",
         "extract-zip": "npm:@electron-internal/extract-zip@1.0.8",
         "body-parser": "2.4.0",
-        "glob": "14.0.2",
-        "minimatch": "^11.0.1"
+        "glob": "14.0.6",
+        "minimatch": "^11.0.9"
     }
 }

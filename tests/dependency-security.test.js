@@ -19,11 +19,19 @@ test('Appium and WebDriver glob matchers bound adversarial pattern expansion', (
         const matcher = consumer === 'readdir-glob'
             ? parent('minimatch')
             : createRequire(parent.resolve('glob'))('minimatch')
-        const parsed = new matcher.Minimatch('a/**/../b/**/../c/**/../d/**/../e/**/../f', {
+        assert.throws(
+            () => new matcher.Minimatch('a/**/../b/**/../c/**/../d/**/../e/**/../f', {
+                optimizationLevel: 2,
+                braceExpandMax: 4,
+            }),
+            RangeError,
+            `${consumer} failed to reject adversarial pattern expansion`
+        )
+        const bounded = new matcher.Minimatch('a/**/../b/file', {
             optimizationLevel: 2,
             braceExpandMax: 4,
         })
-        assert.ok(parsed.globParts.length <= 4, `${consumer} exceeded the expansion budget`)
+        assert.ok(bounded.globParts.length <= 4, `${consumer} exceeded the expansion budget`)
     }
 })
 
