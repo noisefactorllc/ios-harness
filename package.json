@@ -24,7 +24,7 @@
     },
     "dependencies": {
         "webdriverio": "^9.0.0",
-        "appium": "^3.5.0"
+        "appium": "^4.0.2"
     },
     "appiumDrivers": {
         "comment": "Installed into the package-scoped APPIUM_HOME by bin/ios-bootstrap, not via npm. xcuitest 11.x requires appium >=3 and supports recent Xcode/iOS.",
